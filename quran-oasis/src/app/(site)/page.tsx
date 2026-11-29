@@ -242,6 +242,15 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-6xl px-4 py-10" aria-labelledby="memorial-title">
+        <div className="rounded-3xl border border-line bg-surface p-6 sm:p-8">
+          <p className="text-sm font-semibold text-accent">وفاء وذكرى</p>
+          <h2 id="memorial-title" className="mt-2 font-naskh text-3xl font-bold">في ذكرى جمال بدوي (أبو خالد)</h2>
+          <p className="mt-2 leading-8 text-muted">رحمه الله. نتذكره بالدعاء ونستعيد سيرته ومواقفه الطيبة.</p>
+          <a href="https://jamal-badawi-memorial.vercel.app/" className="mt-5 inline-flex rounded-full bg-primary px-5 py-3 font-bold text-primary-fg focus-ring">زيارة الصفحة التذكارية</a>
+        </div>
+      </section>
+
       {/* ───────── أسئلة شائعة ───────── */}
       <section className="mx-auto max-w-3xl px-4 py-16" aria-labelledby="faq-title">
         <h2 id="faq-title" className="text-center text-2xl font-bold md:text-3xl">
