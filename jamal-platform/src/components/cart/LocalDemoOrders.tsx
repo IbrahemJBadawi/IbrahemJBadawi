@@ -12,7 +12,16 @@ export function LocalDemoOrders() {
   const [orders, setOrders] = useState<BrowserDemoOrder[] | null>(null);
   const [storageError, setStorageError] = useState(false);
 
-  useEffect(() => { setOrders(readBrowserDemoOrders()); }, []);
+  useEffect(() => {
+    // Read browser storage after hydration; keep SSR and first client render identical.
+    const refresh = () => setOrders(readBrowserDemoOrders());
+    const timer = window.setTimeout(refresh, 0);
+    window.addEventListener("storage", refresh);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("storage", refresh);
+    };
+  }, []);
 
   function remove(id: string) {
     if (!window.confirm("حذف هذا الطلب التجريبي من هذا المتصفح؟")) return;
