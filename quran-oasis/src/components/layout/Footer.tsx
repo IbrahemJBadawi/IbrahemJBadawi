@@ -23,6 +23,7 @@ export function Footer() {
               {l.label}
             </Link>
           ))}
+          <a href="https://jamal-badawi-memorial.vercel.app/" className="text-muted hover:text-fg focus-ring rounded">في ذكرى جمال بدوي (أبو خالد)</a>
         </nav>
       </div>
       <p className="border-t border-line py-4 text-center text-xs text-muted">
