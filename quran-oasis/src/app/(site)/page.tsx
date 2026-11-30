@@ -1,5 +1,6 @@
 import {
   CircleDot,
+  ChevronLeft,
   Clock,
   BookMarked,
   BookOpen,
@@ -94,22 +95,22 @@ export default async function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* ───────── البطل ───────── */}
-      <section className="mihrab-landing relative overflow-hidden">
-        <div className="mx-auto grid max-w-6xl items-center gap-7 px-4 pb-14 pt-10 md:grid-cols-[1fr_.96fr] md:gap-12 md:pb-24 md:pt-20">
+      <section className="mihrab-landing oasis-landing-hero relative overflow-hidden">
+        <div className="mx-auto grid max-w-6xl items-center gap-5 px-5 py-7 sm:px-8 md:grid-cols-[1fr_.85fr] md:gap-10 md:px-12 md:py-12">
           <div className="relative z-10">
             <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold-soft px-3 py-1 text-xs font-bold text-gold-fg sm:text-sm">
               <Leaf className="h-4 w-4" aria-hidden="true" />
               {SITE.tagline}
             </p>
-            <h1 className="font-naskh text-[2.9rem] font-bold leading-[1.35] text-fg sm:text-6xl md:text-[4.5rem] md:leading-[1.35]">
+            <h1 className="hero-title text-fg">
               اجعل للقرآن مكانًا
               <br />
               <span className="text-primary">في كل يوم</span>
             </h1>
-            <p className="mt-5 max-w-lg text-base leading-8 text-muted sm:text-lg sm:leading-9">
+            <p className="mt-3 max-w-lg text-sm leading-7 text-muted sm:text-base sm:leading-8">
               رفيق يومي يجمع لك المصحف والأذكار والورد والتدبّر والحفظ والخلوة، مع خيار التحدّي الودّي مع خليل لتتشجعا على الاستمرار، دون ضغط.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-wrap gap-2">
               <ButtonLink href="/today" size="lg">
                 ابدأ رحلتك
               </ButtonLink>
@@ -118,7 +119,7 @@ export default async function HomePage() {
                 تصفّح القرآن
               </ButtonLink>
             </div>
-            <p className="mt-4 text-xs text-muted sm:text-sm">مجانية، بلا إعلانات، ولا تحتاج إلى حساب للبدء.</p>
+            <div className="mt-4 flex flex-wrap gap-2" aria-label="مزايا المنصة"><span className="oasis-fact"><CloudOff className="h-3.5 w-3.5" /> تعمل دون اتصال</span><span className="oasis-fact"><Lock className="h-3.5 w-3.5" /> بلا إعلانات</span><span className="oasis-fact"><UserRound className="h-3.5 w-3.5" /> مجانية بلا حساب</span></div>
           </div>
           <div className="mihrab-frame relative mx-auto w-full max-w-[31rem]">
             <OasisScene className="w-full drop-shadow-[0_20px_34px_rgba(25,63,50,.16)]" />
@@ -144,23 +145,25 @@ export default async function HomePage() {
       </section>
 
       {/* ───────── الأقسام ───────── */}
-      <section className="mx-auto max-w-6xl px-4 py-16" aria-labelledby="sections-title">
+      <section className="oasis-section mx-auto max-w-6xl px-4 py-12" aria-labelledby="sections-title">
+        <p className="mb-1 text-xs font-bold text-accent">استكشف الواحة</p>
         <h2 id="sections-title" className="font-naskh text-3xl font-bold md:text-4xl">
           كل ما تحتاجه لصحبة القرآن
         </h2>
         <p className="mt-2 text-muted">أقسام مترابطة، كل منها يخدم وردك اليومي.</p>
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+        <div className="mt-5 grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-4">
           {SECTIONS.map((s, i) => (
             <Link
               key={s.href}
               href={s.href}
-              className={`sacred-tile group rounded-[1.4rem] p-5 focus-ring sm:p-6 ${i < 2 ? "sacred-tile-featured lg:col-span-2" : ""}`}
+              className={`sacred-tile group rounded-[1.4rem] p-5 focus-ring sm:p-6 ${i < 2 ? "sacred-tile-featured" : ""}`}
             >
               <span className={`grid h-12 w-12 place-items-center rounded-[1rem] ${i < 2 ? "bg-primary text-primary-fg" : "bg-accent-soft text-primary"}`}>
                 <s.icon className="h-6 w-6" strokeWidth={1.8} aria-hidden="true" />
               </span>
               <h3 className={`mt-4 font-bold group-hover:text-primary ${i < 2 ? "font-naskh text-[1.65rem]" : "text-lg"}`}>{s.title}</h3>
-              <p className="mt-1 max-w-xl text-sm leading-7 text-muted sm:text-[15px]">{s.text}</p>
+              <p className="mt-1 mb-2 max-w-xl text-sm leading-7 text-muted sm:text-[15px]">{s.text}</p>
+              <span className="tile-action">استكشف القسم <ChevronLeft className="h-4 w-4" aria-hidden="true" /></span>
             </Link>
           ))}
         </div>
@@ -198,13 +201,13 @@ export default async function HomePage() {
       </section>
 
       {/* ───────── المزايا ───────── */}
-      <section className="mx-auto max-w-6xl px-4 py-16" aria-labelledby="features-title">
+      <section className="oasis-section mx-auto max-w-6xl px-4 py-12" aria-labelledby="features-title">
           <h2 id="features-title" className="font-naskh text-3xl font-bold md:text-4xl">
           صُممت لتكون بسيطة وهادئة
         </h2>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-5">
           {FEATURES.map((f) => (
-            <li key={f.title} className="rounded-[var(--radius-card)] bg-surface-2 p-5">
+            <li key={f.title} className="rounded-[var(--radius-card)] border border-line bg-surface p-4 shadow-soft">
               <f.icon className="h-6 w-6 text-accent" aria-hidden="true" />
               <h3 className="mt-3 font-bold">{f.title}</h3>
               <p className="mt-1 text-sm leading-relaxed text-muted">{f.text}</p>
@@ -243,7 +246,7 @@ export default async function HomePage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-10" aria-labelledby="memorial-title">
-        <div className="rounded-3xl border border-line bg-surface p-6 sm:p-8">
+        <div className="oasis-memorial rounded-3xl border border-line p-6 sm:p-8">
           <p className="text-sm font-semibold text-accent">وفاء وذكرى</p>
           <h2 id="memorial-title" className="mt-2 font-naskh text-3xl font-bold">في ذكرى جمال بدوي (أبو خالد)</h2>
           <p className="mt-2 leading-8 text-muted">رحمه الله. نتذكره بالدعاء ونستعيد سيرته ومواقفه الطيبة.</p>
@@ -252,7 +255,7 @@ export default async function HomePage() {
       </section>
 
       {/* ───────── أسئلة شائعة ───────── */}
-      <section className="mx-auto max-w-3xl px-4 py-16" aria-labelledby="faq-title">
+      <section className="oasis-section mx-auto max-w-3xl px-4 py-12" aria-labelledby="faq-title">
         <h2 id="faq-title" className="text-center text-2xl font-bold md:text-3xl">
           أسئلة شائعة
         </h2>

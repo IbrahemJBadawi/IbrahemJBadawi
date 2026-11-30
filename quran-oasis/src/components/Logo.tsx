@@ -7,12 +7,12 @@ export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
 
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-2.5">
+    <span className="oasis-brand inline-flex items-center gap-2">
       <LogoMark />
       {!compact && (
         <span className="flex flex-col leading-tight">
-          <span className="text-lg font-bold text-fg">واحة القرآن</span>
-          <span className="text-[11px] font-medium tracking-wide text-muted">Quran Oasis</span>
+          <span className="brand-ar text-base font-extrabold text-fg sm:text-lg">واحة القرآن</span>
+          <span className="brand-en text-[10px] font-semibold tracking-wide text-muted">Quran Oasis</span>
         </span>
       )}
     </span>

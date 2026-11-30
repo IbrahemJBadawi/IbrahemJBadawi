@@ -69,11 +69,11 @@ function QuickAccess() {
     <nav aria-label="وصول سريع" className="min-w-0">
       <div className="mb-3 flex items-baseline justify-between gap-2 px-1">
         <h2 className="font-naskh text-[1.65rem] font-bold leading-tight">مساحات الواحة</h2>
-        <span className="text-xs text-muted sm:hidden">اسحب لاستكشاف المزيد</span>
+        <span className="text-xs font-semibold text-muted">كل الأقسام في مكان واحد</span>
       </div>
-      <ul className="quick-strip -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-5 sm:gap-3 sm:overflow-visible sm:px-0 lg:grid-cols-10">
+      <ul className="oasis-quick-grid">
         {QUICK.map((q) => (
-          <li key={q.href} className="quick-item w-[4.85rem] shrink-0 sm:w-auto">
+          <li key={q.href} className="min-w-0">
             <Link href={q.href} className="group flex flex-col items-center gap-2 rounded-2xl p-1 text-center focus-ring">
               <span className={cn("grid h-14 w-14 place-items-center rounded-[1.1rem] border border-line/60 transition-colors group-hover:border-accent/50 sm:h-14 sm:w-14", q.tint)}>
                 <q.icon className={cn("h-6 w-6", q.fg)} strokeWidth={1.8} aria-hidden="true" />
@@ -166,12 +166,12 @@ export function Dashboard({ adhkar, categories, moments }: { adhkar: Dhikr[]; ca
   const activeChallenges = Object.values(challenges).filter((c) => !c.deleted && today >= c.startDate && today < addDays(c.startDate, c.days));
 
   return (
-    <div className="space-y-6">
-      <header className="daily-header rounded-[1.7rem] px-5 py-5 sm:px-7 sm:py-6">
+    <div className="space-y-5 sm:space-y-6">
+      <header className="daily-header rounded-[1.7rem] px-4 py-5 sm:px-7 sm:py-6">
         <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-sm font-semibold text-primary">السلام عليكم{name ? `، ${name}` : ""}</p>
-            <h1 className="mt-1 font-naskh text-[2.2rem] font-bold leading-[1.3] text-fg sm:text-[2.65rem]">{hydrated ? GREETING[partOfDay()] : "أهلًا بك"}</h1>
+            <h1 className="mt-1 text-[1.65rem] font-extrabold leading-[1.5] text-fg sm:text-[2.3rem]">{hydrated ? GREETING[partOfDay()] : "أهلًا بك"}</h1>
             <p className="mt-1 text-sm text-muted">لحظات قليلة مع القرآن تُنير يومك.</p>
           </div>
           <Link href={lastRead ? `/quran/${lastRead.surah}?ayah=${lastRead.ayah}` : "/quran/1"} className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-4 text-sm font-bold text-primary-fg shadow-sm focus-ring hover:opacity-90">

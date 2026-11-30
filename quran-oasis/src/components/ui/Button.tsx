@@ -6,7 +6,7 @@ type Variant = "primary" | "secondary" | "ghost" | "gold" | "danger" | "outline"
 type Size = "sm" | "md" | "lg" | "icon";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 focus-ring select-none";
+  "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 focus-ring select-none";
 const variants: Record<Variant, string> = {
   primary: "bg-primary text-primary-fg hover:opacity-90",
   secondary: "bg-accent-soft text-fg hover:bg-line/70",
